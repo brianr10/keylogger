@@ -1,8 +1,13 @@
 #include <Windows.h>
 #include <stdio.h>
 
-#define MONITOR_TIME 20000
+#define MONITOR_TIME    20000
+#define WM_KEYDOWN      0x0100
+#define WM_KEYUP        0x0101
 
+BOOL isFullScreen =     FALSE;
+
+/*
 LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
     wchar_t msg[32];
@@ -38,27 +43,55 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
         OutputDebugString(msg);
         break;
 
-        /* Handle other messages (not shown) */
-
     }
     return DefWindowProc(m_hwnd, uMsg, wParam, lParam);
 }
+*/
 
-void KeyboardLogger() {}
+void KeyboardLogger(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
+    if (msg == WM_KEYDOWN || msg == WM_KEYUP) {
+        // ToDo: Start logging key strokes.
+    }
+}
+
+LRESULT CALLBACK HostWndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
+{
+    switch (message)
+    {
+    case WM_KEYDOWN:
+        if (wParam == VK_ESCAPE)
+        {
+            if (isFullScreen)
+            {
+                GoPartialScreen();
+            }
+        }
+        break;
+
+        // ...
+    default:
+        return DefWindowProc(hWnd, message, wParam, lParam);
+    }
+    return 0;
+}
 
 int main(void) {
 
-    HANDLE hThread = NULL;
-    DWORD dwThreadId = NULL;
+    // HANDLE hThread = NULL;
+    // DWORD dwThreadId = NULL;
 
-    hThread = CreateThread(NULL, NULL, (LPTHREAD_START_ROUTINE)KeyboardLogger, NULL, NULL, &dwThreadId);
-
+    // hThread = CreateThread(NULL, NULL, (LPTHREAD_START_ROUTINE)KeyboardLogger, NULL, NULL, &dwThreadId);
+    /*
     if (hThread) {
         printf("Capturing key strokes on the following thread: %d\n", dwThreadId);
         WaitForSingleObject(hThread, (MONITOR_TIME / 1000));
     }
-
-
+    */
+    MSG msg;
+    while ( GetMessage(&msg, NULL, 0, 0) ) {
+        TranslateMessage(&msg);
+        DispatchMessage(&msg);
+    }
 
     return 0;
 }

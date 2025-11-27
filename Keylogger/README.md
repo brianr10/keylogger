@@ -19,3 +19,8 @@ To do:
 - After implementing API Hooking, perform syscalls and get rid of API Hooking
 - Add self-deletion techniques
 - Add anti-debugging measures
+
+Modules to reference:
+1. Modules 51
+2. Module 52 - 81
+3. 
